@@ -13,12 +13,20 @@ export default function Navbar() {
 
         <div className="navbar-links">
           {isAuthenticated ? (
-            <NavLink
-              to="/dashboard"
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              Dashboard
-            </NavLink>
+            <>
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                Dashboard
+              </NavLink>
+              <NavLink
+                to="/crm"
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                AI workspace
+              </NavLink>
+            </>
           ) : (
             <>
               <NavLink

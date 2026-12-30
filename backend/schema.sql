@@ -15,3 +15,45 @@ CREATE TABLE IF NOT EXISTS users (
   PRIMARY KEY (id),
   UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Week 4: CRM customers, documents, and vector storage
+
+CREATE TABLE IF NOT EXISTS customers (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	user_id INTEGER NOT NULL, 
+	name VARCHAR(255) NOT NULL, 
+	email VARCHAR(255) NOT NULL, 
+	phone VARCHAR(50) NOT NULL, 
+	company VARCHAR(255) NOT NULL, 
+	status VARCHAR(30) NOT NULL, 
+	priority VARCHAR(30) NOT NULL, 
+	summary TEXT NOT NULL, 
+	next_action TEXT NOT NULL, 
+	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS documents (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	user_id INTEGER NOT NULL, 
+	title VARCHAR(255) NOT NULL, 
+	content LONGTEXT NOT NULL, 
+	embedding_model VARCHAR(255) NOT NULL, 
+	chunk_count INTEGER NOT NULL, 
+	created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS document_chunks (
+	id INTEGER NOT NULL AUTO_INCREMENT, 
+	document_id INTEGER NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	chunk_index INTEGER NOT NULL, 
+	content LONGTEXT NOT NULL, 
+	embedding JSON NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(document_id) REFERENCES documents (id) ON DELETE CASCADE, 
+	FOREIGN KEY(user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

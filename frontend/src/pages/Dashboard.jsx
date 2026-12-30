@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import '../styles/crm.css';
 import { useAuth } from '../context/AuthContext';
 
 export default function Dashboard() {
@@ -47,6 +48,12 @@ export default function Dashboard() {
           <span className="profile-label">Email Address</span>
           <span className="profile-value">{user?.email}</span>
         </div>
+      </div>
+
+      <div className="profile-box dashboard-links">
+        <h2 className="crm-subheading">AI workspace</h2>
+        <p className="crm-text">Extract customer details, ask the CRM assistant, and search your documents.</p>
+        <Link to="/crm">Open AI workspace</Link>
       </div>
 
       <div className="form-actions">
